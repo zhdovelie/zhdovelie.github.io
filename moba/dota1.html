@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a1d23" />
+    <link rel="icon" href="data:," />
+    <title>中路单挑 · 1v1</title>
+    <script type="module" crossorigin src="/moba/assets/dota1-Cktv6rCh.js"></script>
+    <link rel="modulepreload" crossorigin href="/moba/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/world-Crblj53F.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/picking-9cSk5Fb0.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/audio-CUUQtaty.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/loop-BkxGV3qH.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/helpers-B9KkeYzY.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/view-BE6DUDX5.js">
+    <link rel="stylesheet" crossorigin href="/moba/assets/dota1-DWnwedp-.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 48 48">
+          <path
+            fill="#f2c681"
+            d="M24 0 34 18 45 11 38 30 24 47 10 30 3 11 14 18Z"
+          />
+          <path fill="#12252a" d="m24 9 8 15 6-4-5 10-9 11-9-11-5-10 6 4Z" />
+          <path fill="#80f5d6" d="m24 17 5 10-5 9-5-9Z" /></svg
+        ><b>中路单挑</b><span>1v1</span>
+      </div>
+      <div class="score">
+        <span class="camp">近卫</span><b id="blue">0</b>
+        <div><strong id="clock">03:00</strong><small>二杀或破塔</small></div>
+        <b id="red">0</b><span class="camp">天灾</span>
+      </div>
+      <nav>
+        <a href="./" title="Dota 2" style="color:#9ad8cf;font-size:12px;text-decoration:none;padding:0 6px;">Dota 2</a
+        ><a href="./classic/" title="Classic" style="color:#9ad8cf;font-size:12px;text-decoration:none;padding:0 6px;">Classic</a
+        ><a href="./lol/" title="LoL" style="color:#9ad8cf;font-size:12px;text-decoration:none;padding:0 6px;">LoL</a
+        ><a href="./awakening.html" title="觉醒试炼" style="color:#f0c674;font-size:12px;text-decoration:none;padding:0 6px;">觉醒</a
+        ><button id="sound" title="音效" aria-label="音效">♫</button
+        ><button id="help" title="玩法与快捷键" aria-label="玩法">?</button
+        ><button id="pause" title="空格 · 暂停" aria-label="暂停">Ⅱ</button
+        ><button id="reset" title="重新开始" aria-label="重新开始">↻</button>
+      </nav>
+    </header>
+    <main>
+      <canvas id="arena"></canvas
+      ><canvas id="overlay" aria-label="中路战场"></canvas>
+      <div class="shading"></div>
+      <div id="info">
+        <span>正补 <b id="lh">0</b></span
+        ><span>反补 <b id="deny">0</b></span>
+      </div>
+      <div id="wave">第 1 波</div>
+      <div id="toast" role="status"></div>
+      <div id="start">
+        <button id="startBtn">开始对战　▶</button
+        ><span>右键移动或攻击　·　也可直接下令开局</span>
+      </div>
+      <div id="buff"></div>
+      <div id="respawn"></div>
+      <div id="panel" hidden>
+        <article>
+          <small id="eyebrow"></small>
+          <h2 id="title"></h2>
+          <div id="detail"></div>
+          <div id="choices"></div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="hero">
+        <svg class="portrait" viewBox="0 0 96 96">
+          <defs>
+            <linearGradient id="p" x2="0" y2="1">
+              <stop stop-color="#103543" />
+              <stop offset="1" stop-color="#298987" />
+            </linearGradient>
+          </defs>
+          <rect width="96" height="96" fill="url(#p)" />
+          <circle
+            cx="48"
+            cy="44"
+            r="36"
+            fill="none"
+            stroke="#77cebc"
+            opacity=".5"
+          />
+          <path
+            fill="#142436"
+            d="M0 96V83l21-21 5-31L48 9l22 22 5 31 21 21v13Z"
+          />
+          <path
+            fill="#16888e"
+            d="M14 60 25 23 48 5 71 23l11 37-12-12-22-24-22 24Z"
+          />
+          <path
+            fill="#71e6cf"
+            d="M14 60 25 23 48 5 28 30 20 59 48 21l23 25-23-18-21 33Z"
+          />
+          <path
+            fill="#dca75d"
+            d="m3 13 17 15 4 24-12-11ZM93 13 76 28l-4 24 12-11ZM48 17l6 10-6 12-6-12Z"
+          />
+          <path
+            fill="#fcda8d"
+            d="m3 13 12 23 9 16-4-24ZM93 13 81 36l-9 16 4-24Z"
+          />
+          <path fill="#88fff8" d="m30 46 14 5-3 5-9-3ZM66 46l-14 5 3 5 9-3Z" />
+          <path fill="#166476" d="m17 62 31 11 31-11-13 34H30Z" />
+          <path
+            fill="#dfa95f"
+            d="m0 76 17-12 17 19L9 96ZM96 76 79 64 62 83l25 13ZM48 68l11 9-11 17-11-17Z"
+          />
+          <path fill="#86fff2" d="m48 72 6 6-6 10-6-10Z" />
+        </svg>
+        <div class="vitals">
+          <div class="name">
+            <b id="playerLabel"></b> <span id="stats"></span>
+          </div>
+          <div class="bar hp" title="生命值"><i></i><span></span></div>
+          <div class="bar mp" title="魔法值"><i></i><span></span></div>
+          <div class="tempo">
+            <span id="phase">就绪</span>
+            <div><i></i></div>
+            <span id="pull">无仇恨</span>
+          </div>
+        </div>
+      </div>
+      <div id="abilities"></div>
+      <div class="market">
+        <div class="name">
+          <span class="coin"></span><b id="gold">40</b><span>点击购买</span>
+        </div>
+        <div id="items"></div>
+      </div>
+      <div class="controls">
+        <span><kbd>右键</kbd> 移动 / 攻击</span
+        ><span><kbd>A</kbd> 攻击　<kbd>S</kbd> 停手</span
+        ><span><kbd>Alt</kbd> 查看范围</span><span><kbd>空格</kbd> 暂停</span>
+      </div>
+      <div id="tip" hidden></div>
+    </footer>
+  </body>
+</html>

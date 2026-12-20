@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>觉醒试炼 · 中路对决</title>
+    <script type="module" crossorigin src="/moba/assets/awakening-xtFGxYlp.js"></script>
+    <link rel="modulepreload" crossorigin href="/moba/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/world-Crblj53F.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/picking-9cSk5Fb0.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/audio-CUUQtaty.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/loop-BkxGV3qH.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/helpers-B9KkeYzY.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/view-BE6DUDX5.js">
+    <link rel="modulepreload" crossorigin href="/moba/assets/GLTFLoader-nrMbH_6c.js">
+    <link rel="stylesheet" crossorigin href="/moba/assets/awakening-B-SSTwie.css">
+  </head>
+  <body>
+    <div id="lobby">
+      <header>
+        <b class="mark">✧</b> 觉醒试炼 <small>中路对决</small
+        ><a href="awakening.html?practice=1" id="field">3D 练习场</a><a href="guide.html" style="margin-left:12px" id="guide">社区图鉴 ↗</a>
+      </header>
+      <main>
+        <div class="stage">
+          <div class="halo"></div>
+          <div class="disc"></div>
+          <canvas id="figure" aria-label="角色三维动作预览"></canvas>
+          <div class="pose">
+            <button data-pose="0">待机</button
+            ><button data-pose="1">移动</button
+            ><button data-pose="2">普攻</button
+            ><button data-pose="3">引导</button>
+          </div>
+        </div>
+        <section>
+          <div class="kicker">选择英雄　/　单人对抗 AI</div>
+          <div id="roster"></div>
+          <h1 id="pitch"></h1>
+          <div id="attributes"></div>
+          <div class="path" id="path"></div>
+          <div class="row settings">
+            <label
+              >对局节奏<select id="pace">
+                <option value="quick">快节奏 · 150 秒</option>
+                <option value="standard">标准 · 240 秒</option>
+              </select></label
+            >
+            <label
+              >对手<select id="difficulty">
+                <option value="tactical">战术 AI</option>
+                <option value="basic">基础 AI</option>
+              </select></label
+            >
+            <label
+              >画质<select id="quality">
+                <option value="full">精细</option>
+                <option value="low">轻量</option>
+                <option value="base">旧模型对照</option>
+              </select></label
+            >
+          </div>
+          <div class="row">
+            <button class="gold" id="start">开始对战　→</button
+            ><button id="lab">觉醒实验场</button>
+          </div>
+          <p class="fine">
+            先拿三次击杀或拆掉敌塔。实验场可切换阶段、换装和逐帧查看。
+          </p>
+        </section>
+      </main>
+    </div>
+    <div id="game" hidden>
+      <header>
+        <button id="back">‹ 选角</button><span id="gameMode"></span
+        ><span id="clock"></span>
+        <div class="row buttons">
+          <button id="sound">音效</button><button id="speed">1×</button
+          ><button id="step">单帧</button><button id="pause">暂停</button
+          ><button id="history">战报</button><button id="help">?</button>
+        </div>
+      </header>
+      <div id="arena">
+        <canvas id="surface"></canvas><canvas id="overlay"></canvas>
+        <div id="stageBar"></div>
+        <div id="score"></div>
+        <div id="hint"></div>
+        <div id="dead"></div>
+        <div id="ribbon"></div>
+      </div>
+      <footer>
+        <div class="vitals">
+          <div id="identity"></div>
+          <div id="health" class="bar"><i></i><b></b></div>
+          <div id="mana" class="bar"><i></i><b></b></div>
+          <div id="combat"></div>
+        </div>
+        <div id="spells"></div>
+        <div class="buy">
+          <div id="wallet"></div>
+          <div id="shop"></div>
+        </div>
+        <div id="tip" hidden></div>
+      </footer>
+    </div>
+    <dialog id="modal">
+      <h2 id="heading"></h2>
+      <div id="detail"></div>
+      <div id="actions"></div>
+    </dialog>
+  </body>
+</html>
